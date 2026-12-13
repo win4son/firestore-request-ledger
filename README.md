@@ -35,7 +35,7 @@ This package gives you both halves of that contract:
 
 There are no runtime dependencies. The server part talks to any Firestore server
 SDK instance through a small structural interface (tested with
-`@google-cloud/firestore`); the client part uses Web Storage and, when
+`@google-cloud/firestore` and `firebase-admin/firestore`); the client part uses Web Storage and, when
 available, Web Locks.
 
 ## How it works
@@ -97,7 +97,7 @@ available, Web Locks.
 
 Every claim below has tests in this repository. `test/unit` uses deterministic
 doubles to order races precisely. `test/integration` runs the real
-`@google-cloud/firestore` SDK against the local Firestore emulator. `test/browser`
+`@google-cloud/firestore` and `firebase-admin/firestore` SDKs against the local Firestore emulator. `test/browser`
 drives the example application across multiple tabs using Playwright (headless
 Chromium by default and in PR CI; selectable via `PLAYWRIGHT_BROWSER` for
 Chromium, Firefox, and WebKit), verifying native Web Locks, storage events,
@@ -266,7 +266,7 @@ Using the package:
 
 - ES modules only, imported from the subpaths `firestore-request-ledger/server`,
   `/client` and `/wire` (there is no root entry point). The code is ES2022.
-- Server part: tested on Node.js 22 with `@google-cloud/firestore`.
+- Server part: tested on Node.js 22 with `@google-cloud/firestore` and `firebase-admin/firestore`.
 - Client part: a browser with Web Storage; Web Locks when available. Unit tests
   use in-memory doubles; browser E2E tests drive headless Chromium by default
   (and Firefox or WebKit via `PLAYWRIGHT_BROWSER`).
@@ -416,6 +416,7 @@ reply body reaches the tracker unchanged. Full reference: [docs/API.md](docs/API
 src/server   execute(), lookup(), errors, structural Firestore types
 src/client   createRequestTracker() and its storage/lock ports
 src/shared   canonical JSON and the reply format shared by both sides
+docs/        API reference, integration recipes and production operations guides
 example/     React page + small Node API server, emulator only, synthetic data
 test/        unit (doubles), integration (Firestore emulator) and browser E2E (Playwright) suites
 ```

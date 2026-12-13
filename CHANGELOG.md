@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-14
+
+### Added
+- Integration recipes (`docs/RECIPES.md` for Firebase Cloud Functions v2 `onCall`, Next.js App Router, and a `useSyncExternalStore` React hook) and production operations guide (`docs/OPERATIONS.md`).
+- `firebase-admin/firestore` default and named database emulator integration tests (`S17`–`S18`).
+- Browser storage recovery UI (`Discard unreadable entries` and confirmation-guarded `Reset slot`) in `example/`, verified end to end in `B10` and `B11`.
+- Configurable Playwright browser engine support (`PLAYWRIGHT_BROWSER` for Chromium, Firefox, and WebKit) and scheduled/manual cross-browser matrix workflow (`.github/workflows/browser-matrix.yml`).
+
+### Changed
+- Updated `README.md` and `CONTRIBUTING.md` with version-agnostic `0.x` status wording, links to `docs/RECIPES.md` and `docs/OPERATIONS.md`, `firebase-admin/firestore` and named database coverage, and cross-browser E2E / trace instructions.
+- Updated development dependencies (`@types/node`, `@types/react`, `vite`); zero runtime dependencies unchanged.
+
 ## [0.1.1] - 2026-11-26
 
 ### Added
