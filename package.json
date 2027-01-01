@@ -60,15 +60,15 @@
   },
   "devDependencies": {
     "@google-cloud/firestore": "9.4.1",
-    "@types/node": "22.20.7",
-    "@types/react": "19.3.3",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "firebase-admin": "^14.5.1",
     "firebase-tools": "15.37.0",
     "playwright": "^1.65.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "typescript": "7.0.2",
-    "vite": "8.4.0"
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
   }
 }
